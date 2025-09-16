@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuck Norris Jokes API</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            color: white;
+        }
+
+        .contenedor {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .autor {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .boton {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 20px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .boton:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .chiste-contenedor {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-left: 5px solid #ffd700;
+        }
+
+        .chiste-texto {
+            font-size: 1.1em;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        .cargando {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        .info {
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Chuck Norris Jokes-API</h1>
+        <p class="autor">Realizado por Angel Garcia</p>
+        
+        <p>Haz clic en el botón para obtener un chiste aleatorio :)</p>
+        
+        <button class="boton" onclick="obtenerChiste()">Obtener Chiste</button>
+        
+        <div class="chiste-contenedor">
+            <p class="chiste-texto" id="textoChiste">Presiona el botón para ver un chiste de Chuck Norris</p>
+        </div>
+        
+        
+    </div>
+
+    <script>
+        const txt = document.getElementById('textoChiste');
+        const url = 'https://api.chucknorris.io/jokes/random';
+
+        // Función para obtener chiste de la API
+        function obtenerChiste() {
+            // Mostrar mensaje de carga
+            txt.innerHTML = '<span class="cargando">Cargando chiste...</span>';
+            txt.className = 'chiste-texto';
+
+            // Hacer petición a la API
+            fetch(url)
+                .then(resp => {
+                    // Verificar si la respuesta es correcta
+                    if (!resp.ok) {
+                        throw new Error('Error en la petición');
+                    }
+                    return resp.json();
+                })
+                .then(data => {
+                    // Mostrar el chiste obtenido
+                    txt.innerHTML = '"' + data.value + '"';
+                    txt.className = 'chiste-texto';
+                })
+                .catch(err => {
+                    // Manejar errores
+                    txt.innerHTML = '<span class="error">Error al cargar el chiste. Inténtalo de nuevo.</span>';
+                    txt.className = 'chiste-texto';
+                    console.log('Error:', err);
+                });
+        }
+
+        // Cargar un chiste al iniciar la página
+        window.onload = function() {
+            setTimeout(obtenerChiste, 1000);
+        };
+    </script>
+</body>
+</html>
